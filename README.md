@@ -2,7 +2,8 @@
 
 使用 PostgreSQL 和 Tableau 分析 Home Credit 竞赛数据中的还款困难标签。项目比较历史申请拒绝记录与年金收入比分组中的标签比例。
 
-![Home Credit 信贷风险分析看板](dashboard.png)
+<img width="600" height="400" alt="信贷风险分析表" src="https://github.com/user-attachments/assets/d1bb0aae-c38d-41c0-af56-799ae26eb469" />
+
 
 ## 主要发现
 
