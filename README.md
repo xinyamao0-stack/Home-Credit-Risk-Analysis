@@ -2,8 +2,7 @@
 
 使用 PostgreSQL 和 Tableau 分析 Home Credit 竞赛数据中的还款困难标签。项目比较历史申请拒绝记录与年金收入比分组中的标签比例。
 
-<img width="600" height="400" alt="信贷风险分析表" src="https://github.com/user-attachments/assets/d1bb0aae-c38d-41c0-af56-799ae26eb469" />
-
+![Home Credit 信贷风险分析看板](dashboard.png)
 
 ## 主要发现
 
@@ -24,3 +23,16 @@
 3. 在 PostgreSQL 新建数据库 `home_credit`，运行 `01_schema.sql`。在 pgAdmin 按同名表导入三份 `_qc.csv`，选择 CSV、UTF8、逗号和 Header。保留默认空值设置。
 4. 运行 `02_analysis.sql`。它建立分析视图并输出表级对账、关联对账、全样本指标、历史拒绝分组、年金收入比分组和交叉分组结果。
 5. `risk_overview.csv` 和 `risk_by_annuity_and_history.csv` 是看板使用的聚合数据，可在 Tableau 中打开。
+
+## PySpark 本地复现
+
+使用 Python 3.11 或 3.12、Java 17 和 PySpark 4.0.1。此步骤读取复现章节生成的三份 QC CSV，分别聚合两张历史表，再左连接申请主表。脚本检查主表行数、唯一申请 ID 数、正标签数和历史覆盖数，并逐组比对 PostgreSQL 导出的八组申请数、正标签数与标签比例。
+
+```powershell
+python -m pip install pyspark==4.0.1
+python spark_analysis.py "导出目录"
+```
+
+在项目根目录运行以上命令。默认对账文件为 `risk_by_annuity_and_history.csv`，也可通过 `--reference` 指定同口径的 PostgreSQL 导出文件。
+
+使用 PySpark 4.0.1 本地模式和 Java 17 验证通过。关联结果为 307,511 条唯一申请、24,825 条正标签，八组对账结果均与 PostgreSQL 导出一致。
